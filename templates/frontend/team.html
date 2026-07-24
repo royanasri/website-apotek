@@ -1,0 +1,553 @@
+{% extends 'layouts/frontend.html' %}
+{% load static %}
+
+{% block title %}Tim Kami - Apotek Sehat{% endblock %}
+
+{% block styles %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    /* ===== HERO ===== */
+    .team-hero {
+        min-height: 55vh;
+        background: linear-gradient(135deg, #0f3d16 0%, #1a5e20 50%, #2e7d32 100%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-blob-1 {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(129, 199, 132, 0.15) 0%, transparent 70%);
+        top: -200px;
+        right: -150px;
+        animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+
+    .hero-blob-2 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(79, 195, 247, 0.1) 0%, transparent 70%);
+        bottom: -150px;
+        left: -100px;
+        animation: blobFloat 6s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes blobFloat {
+        0% {
+            transform: scale(1) translate(0, 0);
+        }
+
+        100% {
+            transform: scale(1.1) translate(20px, -20px);
+        }
+    }
+
+    /* Wavy divider */
+    .wave-divider {
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        line-height: 0;
+    }
+
+    /* ===== MEMBER CARD – ORGANIC STYLE ===== */
+    .member-wrap {
+        perspective: 1200px;
+    }
+
+    .member-card {
+        background: #fff;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(46, 125, 50, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: transform 0.5s cubic-bezier(.23, 1.32, .32, 1), box-shadow 0.5s ease;
+        position: relative;
+        cursor: default;
+    }
+
+    .member-card:hover {
+        transform: translateY(-14px) rotate3d(1, 1, 0, 2deg);
+        box-shadow: 0 30px 60px rgba(46, 125, 50, 0.15), 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Coloured stripe top */
+    .member-stripe {
+        height: 8px;
+        background: linear-gradient(90deg, #2E7D32, #81C784, #4FC3F7);
+        background-size: 200% 100%;
+        animation: stripeSlide 4s linear infinite;
+    }
+
+    @keyframes stripeSlide {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        100% {
+            background-position: 200% 50%;
+        }
+    }
+
+    /* Photo area */
+    .member-photo-wrap {
+        position: relative;
+        height: 220px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: linear-gradient(160deg, #E8F5E9 0%, #C8E6C9 100%);
+        overflow: visible;
+    }
+
+    .member-photo-wrap::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: #fff;
+        clip-path: ellipse(60% 100% at 50% 100%);
+    }
+
+    .member-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #fff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+        z-index: 2;
+        margin-bottom: -30px;
+        transition: transform 0.4s ease;
+    }
+
+    .member-card:hover .member-photo {
+        transform: scale(1.06);
+    }
+
+    /* Floating icons decoration */
+    .deco-icon {
+        position: absolute;
+        opacity: 0.18;
+        font-size: 1.4rem;
+        color: #2E7D32;
+    }
+
+    /* Body */
+    .member-body {
+        padding: 3rem 1.8rem 2rem;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .member-name {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1a3a1d;
+        margin-bottom: 0.3rem;
+    }
+
+    .member-role {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #2E7D32;
+        background: linear-gradient(135deg, #E8F5E9, #dcedc8);
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 1.2rem;
+    }
+
+    .member-quote {
+        font-size: 0.88rem;
+        color: #78909C;
+        font-style: italic;
+        line-height: 1.7;
+        position: relative;
+        padding: 0.8rem 1rem;
+        background: #F5F9F6;
+        border-radius: 14px;
+        margin-bottom: 1.5rem;
+    }
+
+    .member-quote::before {
+        content: '\201C';
+        font-size: 3rem;
+        leading-trim: both;
+        line-height: 0;
+        position: absolute;
+        top: 1rem;
+        left: 0.6rem;
+        color: #81C784;
+        opacity: 0.5;
+        font-family: Georgia, serif;
+    }
+
+    /* Tags */
+    .skill-tag {
+        display: inline-block;
+        background: #fff;
+        border: 1.5px solid #C8E6C9;
+        color: #37474F;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        margin: 0.2rem;
+        transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+        background: #2E7D32;
+        border-color: #2E7D32;
+        color: #fff;
+    }
+
+    /* Social icons */
+    .member-socials {
+        display: flex;
+        justify-content: center;
+        gap: 0.7rem;
+        margin-top: 1.5rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid #F0F4F1;
+    }
+
+    .soc-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(.23, 1.32, .32, 1);
+    }
+
+    .soc-btn.ig {
+        background: #fce4ec;
+        color: #e91e63;
+    }
+
+    .soc-btn.li {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .soc-btn.wa {
+        background: #e8f5e9;
+        color: #2E7D32;
+    }
+
+    .soc-btn:hover {
+        transform: translateY(-4px) scale(1.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-row-wrap {
+        background: #fff;
+        border-radius: 28px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        padding: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #2E7D32;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #90A4AE;
+        font-weight: 500;
+        margin-top: 0.3rem;
+    }
+
+    .stat-divider {
+        width: 1px;
+        background: #E8F5E9;
+        align-self: stretch;
+    }
+
+    /* ===== CTA ===== */
+    .team-cta {
+        background: linear-gradient(135deg, #0f3d16, #2e7d32);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .team-cta::before {
+        content: '';
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        top: -200px;
+        right: -100px;
+    }
+
+    /* Ripple badge */
+    .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 0.4rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #81C784;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 rgba(129, 199, 132, 0.6);
+        }
+
+        50% {
+            box-shadow: 0 0 0 6px rgba(129, 199, 132, 0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="team-hero">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+
+    <div class="container text-center text-white position-relative"
+        style="z-index:2; padding-top: 3rem; padding-bottom: 6rem;">
+        <div data-aos="fade-down">
+            <div class="live-badge">
+                <div class="pulse-dot"></div> Tim Aktif & Berpengalaman
+            </div>
+            <h1 class="display-3 fw-bold mb-3" style="letter-spacing:-1px;">Kenali Wajah <br><span
+                    style="color:#81C784;">di Balik Apotek Kami</span></h1>
+            <p class="lead mb-0 col-lg-6 mx-auto" style="opacity:0.8;">
+                Para profesional farmasi kami siap hadir 6 hari seminggu untuk melayani kesehatan Anda dengan hangat.
+            </p>
+        </div>
+    </div>
+
+    <!-- Wave -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,60 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#F5F9F6" />
+        </svg>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section style="background:#F5F9F6; padding-top: 1rem; padding-bottom: 0;">
+    <div class="container">
+        <div class="stats-row-wrap d-flex flex-wrap justify-content-around align-items-center" data-aos="fade-up">
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Tahun Beroperasi</div>
+            </div>
+            <div class="stat-divider d-none d-md-block"></div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Tenaga Farmasi</div>
+            </div>
+            <div class="stat-divider d-none d-md-block"></div>
+            <div class="stat-item">
+                <div class="stat-number">5K+</div>
+                <div class="stat-label">Pasien Terlayani</div>
+            </div>
+            <div class="stat-divider d-none d-md-block"></div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Berlisensi Resmi</div>
+            </div>
+            <div class="stat-divider d-none d-md-block"></div>
+            <div class="stat-item">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Rating Pelayanan</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TEAM CARDS ===== -->
+<section style="background:#F5F9F6;" class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-5" data-aos="fade-down">
+            <h2 class="fw-bold display-6">Tim <span class="text-success">Profesional</span> Kami</h2>
+            <p class="text-muted mt-2">Berpengalaman, bersertifikat, dan siap melayani Anda dengan sepenuh hati.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Member 1 -->
+            <div class="col-lg-4 col-md-6 member-wrap" data-aos="fade-up" data-aos-delay="100">
+                <div class="member-card h-100">
+                    <div class="member-stripe"></div>
+                    <div class="member-photo-wrap">
+                        <!-- Dekorasi ikon -->
+                        <i class="fas fa-pills deco-icon" style="top:20px; left:25px;"></i>
+                        <i class="fas fa-capsules deco-icon" style="top:15px; right:30px; font-size:1.1rem;"></i>
+                        <i class="fas fa-stethoscope deco-icon" style="bottom:60px; left:15px; font-size:1rem;"></i>
+
+                        <img src="{% static 'images/team-1.jpg' %}"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80';"
+                            class="member-photo" alt="Dr. Royan Asri">
+                    </div>
+                    <div class="member-body">
+                        <p class="member-name">Dr. Royan Asri, S.Farm., Apt.</p>
+                        <span class="member-role">⚕ Apoteker Penanggung Jawab</span>
+                        <div class="member-quote">
+                            Kesehatan bukan hanya soal obat, tapi juga pelayanan yang tulus dan penuh empati untuk
+                            setiap pasien.
+                        </div>
+                        <div class="mb-3">
+                            <span class="skill-tag">Farmasi Klinis</span>
+                            <span class="skill-tag">Konsultasi Obat</span>
+                            <span class="skill-tag">Resep Digital</span>
+                        </div>
+                        <div class="member-socials">
+                            <a href="#" class="soc-btn ig"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="soc-btn li"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://wa.me/6287778363079" target="_blank" class="soc-btn wa"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="col-lg-4 col-md-6 member-wrap" data-aos="fade-up" data-aos-delay="200">
+                <div class="member-card h-100">
+                    <div class="member-stripe"></div>
+                    <div class="member-photo-wrap">
+                        <i class="fas fa-mortar-pestle deco-icon" style="top:20px; left:25px;"></i>
+                        <i class="fas fa-prescription-bottle deco-icon"
+                            style="top:15px; right:30px; font-size:1.1rem;"></i>
+                        <i class="fas fa-notes-medical deco-icon" style="bottom:60px; left:15px; font-size:1rem;"></i>
+
+                        <img src="{% static 'images/team-2.jpg' %}"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop&q=80';"
+                            class="member-photo" alt="Gozi Muntazi">
+                    </div>
+                    <div class="member-body">
+                        <p class="member-name">Gozi Muntazi, S.Farm.</p>
+                        <span class="member-role">🧪 Asisten Apoteker Senior</span>
+                        <div class="member-quote">
+                            Setiap resep adalah amanah besar. Setiap senyuman pasien adalah kebanggaan dan penghargaan
+                            tertinggi bagi kami.
+                        </div>
+                        <div class="mb-3">
+                            <span class="skill-tag">Peracikan Obat</span>
+                            <span class="skill-tag">Manajemen Stok</span>
+                            <span class="skill-tag">Pengelolaan Gudang</span>
+                        </div>
+                        <div class="member-socials">
+                            <a href="#" class="soc-btn ig"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="soc-btn li"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://wa.me/6287778363079" target="_blank" class="soc-btn wa"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="col-lg-4 col-md-6 member-wrap" data-aos="fade-up" data-aos-delay="300">
+                <div class="member-card h-100">
+                    <div class="member-stripe"></div>
+                    <div class="member-photo-wrap">
+                        <i class="fas fa-heartbeat deco-icon" style="top:20px; left:25px;"></i>
+                        <i class="fas fa-user-nurse deco-icon" style="top:15px; right:30px; font-size:1.1rem;"></i>
+                        <i class="fas fa-hand-holding-medical deco-icon"
+                            style="bottom:60px; left:15px; font-size:1rem;"></i>
+
+                        <img src="{% static 'images/team-3.jpg' %}"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1594824436998-058b22a0139e?w=400&auto=format&fit=crop&q=80';"
+                            class="member-photo" alt="Muhammad Sopian Hadi">
+                    </div>
+                    <div class="member-body">
+                        <p class="member-name">Muhammad Sopian Hadi, Amd.Kep.</p>
+                        <span class="member-role">💚 Staf Konsultasi Kesehatan</span>
+                        <div class="member-quote">
+                            Pelayanan terbaik dimulai dari mendengarkan dengan sabar, bukan hanya dari ilmu yang
+                            dimiliki.
+                        </div>
+                        <div class="mb-3">
+                            <span class="skill-tag">Konsultasi Pasien</span>
+                            <span class="skill-tag">Cek Kesehatan</span>
+                            <span class="skill-tag">Edukasi Medis</span>
+                        </div>
+                        <div class="member-socials">
+                            <a href="#" class="soc-btn ig"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="soc-btn li"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://wa.me/6287778363079" target="_blank" class="soc-btn wa"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="team-cta py-5 text-white text-center">
+    <div class="container py-3 position-relative" style="z-index:1;" data-aos="zoom-in">
+        <div class="live-badge mb-4">
+            <div class="pulse-dot"></div> 24/7 Layanan Konsultasi Tersedia
+        </div>
+        <h2 class="fw-bold display-5 mb-3">Ada Pertanyaan Seputar <br>Kesehatan Anda?</h2>
+        <p class="lead mb-4" style="opacity:0.82;">Tim apoteker dan staf kesehatan kami dengan senang hati siap
+            membantu.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'contact' %}"
+                class="btn btn-light btn-lg rounded-pill px-5 py-3 fw-bold text-success shadow">
+                <i class="fas fa-envelope me-2"></i> Kirim Pesan
+            </a>
+            <a href="https://wa.me/6287778363079" target="_blank"
+                class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold">
+                <i class="fab fa-whatsapp me-2"></i> Chat WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

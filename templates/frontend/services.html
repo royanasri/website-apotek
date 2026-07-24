@@ -1,0 +1,848 @@
+{% extends 'layouts/frontend.html' %}
+
+{% block title %}Layanan Kami - Apotek Sehat{% endblock %}
+
+{% block styles %}
+<style>
+    /* Premium Styling and Decorative Backgrounds */
+    .services-hero {
+        background: linear-gradient(135deg, rgba(46, 125, 50, 0.08) 0%, rgba(79, 195, 247, 0.08) 100%), #ffffff;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(46, 125, 50, 0.05);
+    }
+
+    .services-hero::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(129, 199, 132, 0.15) 0%, transparent 70%);
+        top: -100px;
+        right: -100px;
+        z-index: 0;
+    }
+
+    .services-hero::after {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(79, 195, 247, 0.1) 0%, transparent 70%);
+        bottom: -200px;
+        left: -100px;
+        z-index: 0;
+    }
+
+    /* Interactive Filter Pills */
+    .filter-btn {
+        background: transparent;
+        border: 2px solid #e2ebd5;
+        color: var(--text);
+        padding: 0.6rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 0.9rem;
+    }
+
+    .filter-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+        box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+    }
+
+    /* Cards with Premium Hover and Glow Effects */
+    .service-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.03) !important;
+        border-radius: 24px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.1);
+        border-color: rgba(46, 125, 50, 0.1) !important;
+    }
+
+    .service-card:hover::before {
+        opacity: 1;
+    }
+
+    /* Custom Icon Styling */
+    .icon-container {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(129, 199, 132, 0.15) 100%);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem auto;
+        font-size: 2.2rem;
+        transition: all 0.4s;
+    }
+
+    .service-card:hover .icon-container {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        color: white;
+        transform: rotate(6deg) scale(1.05);
+        box-shadow: 0 10px 20px rgba(46, 125, 50, 0.2);
+    }
+
+    /* Order Stepper (Timeline) */
+    .step-card {
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s;
+    }
+
+    .step-card:hover {
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-number {
+        width: 45px;
+        height: 45px;
+        background: var(--light-bg);
+        border: 2px solid var(--accent);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0 auto 1rem auto;
+    }
+
+    /* Interactive Calculator & Image Upload */
+    .premium-panel {
+        background: linear-gradient(145deg, #ffffff, #f8fbf9);
+        border-radius: 28px;
+        border: 1px solid rgba(46, 125, 50, 0.07);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+    }
+
+    .cost-badge {
+        background: var(--light-bg);
+        border: 1.5px dashed var(--accent);
+        color: var(--primary);
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+    }
+
+    .upload-zone {
+        border: 2px dashed rgba(46, 125, 50, 0.25);
+        border-radius: 20px;
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        background: rgba(245, 249, 246, 0.5);
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .upload-zone:hover {
+        border-color: var(--primary);
+        background: rgba(245, 249, 246, 0.9);
+    }
+
+    .card-footer-action {
+        border-top: 1px solid #f1f8f3;
+        margin-top: auto;
+    }
+
+    .btn-link-action {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .btn-link-action:hover {
+        color: var(--secondary);
+        padding-left: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="services-hero py-5">
+    <div class="container py-4 position-relative" style="z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-7 text-center text-lg-start" data-aos="fade-right">
+                <span
+                    class="badge bg-success-subtle text-success border border-success-subtle mb-3 px-3 py-2 rounded-pill fw-semibold">
+                    <i class="fas fa-hand-holding-heart me-1"></i> Pelayanan Medis Prima
+                </span>
+                <h1 class="fw-bold display-4 text-dark mb-3">Layanan Kesehatan <br><span class="text-success">Terbaik &
+                        Responsif</span></h1>
+                <p class="text-muted lead mb-4">Kami menghadirkan solusi kesehatan komprehensif mulai dari penebusan
+                    resep instant, konsultasi apoteker ahli, hingga pemeriksaan parameter medis esensial secara langsung
+                    di tempat Anda.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="#kalkulator-section" class="btn btn-primary px-4 py-3 rounded-pill shadow-sm">
+                        <i class="fas fa-calculator me-2"></i> Cek Estimasi Biaya
+                    </a>
+                    <a href="#resep-section" class="btn btn-outline-success px-4 py-3 rounded-pill">
+                        <i class="fas fa-file-upload me-2"></i> Tebus Resep Digital
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left">
+                <!-- SVG Decorative Illustration -->
+                <svg viewBox="0 0 500 400" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="flaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2E7D32" stop-opacity="0.8" />
+                            <stop offset="100%" stop-color="#81C784" stop-opacity="0.4" />
+                        </linearGradient>
+                        <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4FC3F7" stop-opacity="0.6" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Background Soft Bubbles -->
+                    <circle cx="100" cy="300" r="40" fill="url(#cloudGrad)" />
+                    <circle cx="420" cy="120" r="50" fill="url(#cloudGrad)" />
+                    <!-- Main Medical Theme Visual -->
+                    <rect x="150" y="80" width="220" height="240" rx="30" fill="#ffffff"
+                        filter="drop-shadow(0px 15px 25px rgba(0,0,0,0.06))" />
+                    <!-- Medical Cross -->
+                    <path d="M260 150 H240 V170 H220 V190 H240 V210 H260 V190 H280 V170 H260 Z" fill="#2E7D32" />
+                    <!-- Decorative bars -->
+                    <rect x="200" y="240" width="120" height="8" rx="4" fill="#E2EBE5" />
+                    <rect x="180" y="256" width="160" height="8" rx="4" fill="#E2EBE5" />
+                    <rect x="230" y="272" width="60" height="8" rx="4" fill="#81C784" />
+                    <!-- Small hovering spheres -->
+                    <circle cx="130" cy="150" r="14" fill="#4FC3F7" />
+                    <circle cx="370" cy="240" r="18" fill="#81C784" />
+                    <circle cx="360" cy="270" r="8" fill="#2E7D32" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Listing with Filters -->
+<section class="py-5 bg-white">
+    <div class="container py-3">
+        <!-- Interactive Pill Filters -->
+        <div class="row mb-5" data-aos="fade-up">
+            <div class="col-12 text-center">
+                <div class="d-inline-flex flex-wrap gap-2 justify-content-center p-2 rounded-5 bg-light border">
+                    <button class="filter-btn active" onclick="filterServices('all', this)">
+                        <i class="fas fa-th-large me-2"></i> Semua Layanan
+                    </button>
+                    <button class="filter-btn" onclick="filterServices('populer', this)">
+                        <i class="fas fa-star me-2"></i> Paling Populer
+                    </button>
+                    <button class="filter-btn" onclick="filterServices('checkup', this)">
+                        <i class="fas fa-stethoscope me-2"></i> Pemeriksaan & Medis
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid of Services -->
+        <div class="row g-4" id="services-grid">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-aos="zoom-in" data-name="{{ service.name|lower }}">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas {{ service.icon|default:'fa-file-prescription' }}"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">{{ service.name }}</h4>
+                        <p class="text-muted text-sm flex-grow-1">{{ service.description }}</p>
+
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="https://wa.me/6287778363079?text=Halo%20Apotek%20Sehat,%20saya%20ingin%20tanya%20tentang%20layanan%20{{ service.name|urlencode }}"
+                                target="_blank" class="btn-link-action d-inline-flex align-items-center">
+                                Hubungi Layanan Ini <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Fallbacks if DB is empty -->
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="tebus resep">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-file-prescription"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Tebus Resep</h4>
+                        <p class="text-muted text-sm flex-grow-1">Layanan penebusan resep dokter dengan obat yang
+                            dijamin 100% keasliannya dan harga wajar.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="#resep-section" class="btn-link-action d-inline-flex align-items-center">
+                                Tebus Resep <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="konsultasi apoteker">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Konsultasi Apoteker</h4>
+                        <p class="text-muted text-sm flex-grow-1">Dapatkan arahan mengenai dosis, efek samping, dan cara
+                            penggunaan obat yang tepat dari Apoteker kami secara gratis.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="https://wa.me/6287778363079?text=Halo%20Apotek%20Sehat,%20saya%20mau%20konsultasi%20dengan%20Apoteker."
+                                target="_blank" class="btn-link-action d-inline-flex align-items-center">
+                                Mulai Konsultasi <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="delivery obat">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Delivery Obat</h4>
+                        <p class="text-muted text-sm flex-grow-1">Pesan secara online dan obat akan langsung diantar ke
+                            rumah Anda dengan cepat dan aman.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="https://wa.me/6287778363079?text=Halo%20Apotek%20Sehat,%20saya%20mau%20order%20antar%20obat."
+                                target="_blank" class="btn-link-action d-inline-flex align-items-center">
+                                Pesan Sekarang <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="cek tensi & gula darah">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Cek Tensi & Gula Darah</h4>
+                        <p class="text-muted text-sm flex-grow-1">Kami melayani pemeriksaan tensi darah, gula darah,
+                            asam urat, dan kolesterol dengan akurat oleh staf medis ahli.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="#kalkulator-section" class="btn-link-action d-inline-flex align-items-center">
+                                Lihat Tarif Cek <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="penyediaan alkes">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-notes-medical"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Penyediaan Alkes</h4>
+                        <p class="text-muted text-sm flex-grow-1">Menjual berbagai perlengkapan dan alat kesehatan untuk
+                            perawatan medis di rumah tangga Anda secara lengkap.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="https://wa.me/6287778363079?text=Halo%20Apotek%20Sehat,%20apakah%20ada%20stok%20alat%20kesehatan%20..."
+                                target="_blank" class="btn-link-action d-inline-flex align-items-center">
+                                Cek Stok Alkes <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 service-item-wrapper" data-name="obat & suplemen bebas">
+                <div class="card h-100 border-0 service-card text-center p-4">
+                    <div class="card-body d-flex flex-column p-2">
+                        <div class="icon-container">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">Obat & Suplemen Bebas</h4>
+                        <p class="text-muted text-sm flex-grow-1">Dapatkan suplemen vitamin dan obat bebas terlengkap
+                            agar menjaga imun dan stamina tubuh tetap fit.</p>
+                        <div class="card-footer-action pt-3 mt-3">
+                            <a href="{% url 'products' %}" class="btn-link-action d-inline-flex align-items-center">
+                                Lihat Katalog Produk <i class="fas fa-arrow-right ms-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Flow Prosedur Section -->
+<section class="py-5 bg-light">
+    <div class="container py-3">
+        <div class="text-center mb-5" data-aos="fade-down">
+            <h2 class="fw-bold">Alur Layanan Mudah & Cepat</h2>
+            <div class="mx-auto bg-primary mt-2" style="height: 3px; width: 60px;"></div>
+            <p class="text-muted mt-3">Bagaimana kami memproses pelayanan obat dan kebutuhan medis Anda.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-sm-6 text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-card p-4 h-100">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold">Pesan / Foto Resep</h5>
+                    <p class="text-muted text-sm mb-0">Klik tombol tebus resep, upload foto resep dokter Anda ke sistem
+                        atau kirim langsung melalui Whatsapp kami.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-card p-4 h-100">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold">Review Apoteker</h5>
+                    <p class="text-muted text-sm mb-0">Tim dokter/apoteker kami akan melakukan review resep, menghitung
+                        harga total, dan mengonfirmasikan kepada Anda.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-card p-4 h-100">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold">Pembayaran</h5>
+                    <p class="text-muted text-sm mb-0">Lakukan pembayaran via Transfer Bank, e-Wallet, atau sistem COD
+                        (Cash on Delivery) ketika obat tiba.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 text-center" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-card p-4 h-100">
+                    <div class="step-number">4</div>
+                    <h5 class="fw-bold">Pengantaran Cepat</h5>
+                    <p class="text-muted text-sm mb-0">Kurir khusus kami segera mengantarkan pesanan obat Anda dengan
+                        kemasan rapi dan segel medis yang aman.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Tools Row (Upload & Calculator) -->
+<section class="py-5 bg-white">
+    <div class="container py-3">
+        <div class="row g-5">
+            <!-- Digital Prescription Upload (Simulation) -->
+            <div class="col-lg-6" id="resep-section" data-aos="fade-right">
+                <div class="premium-panel p-4 p-md-5 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-success-subtle text-success p-3 rounded-4 me-3">
+                            <i class="fas fa-file-prescription fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">Tebus Resep Digital</h3>
+                            <p class="text-muted text-sm mb-0">Upload foto resep Anda, kami kirim obat ke rumah.</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-zone" id="dropzone"
+                        onclick="document.getElementById('prescription-file').click()">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-success mb-3"></i>
+                        <h5 class="fw-bold text-dark">Klik atau Drag Foto Resep</h5>
+                        <p class="text-muted text-sm mb-3">Mendukung format JPG, PNG, atau PDF (Maks. 5MB)</p>
+                        <input type="file" id="prescription-file" class="d-none" accept="image/*,application/pdf"
+                            onchange="fileSelected(this)">
+
+                        <div id="file-info" class="mt-3 d-none">
+                            <span class="badge bg-success py-2 px-3 rounded-pill text-wrap" id="file-name-label">
+                                <i class="fas fa-file-medical me-2"></i> sample_resep.jpg
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <textarea id="prescription-note" class="form-control rounded-4 border-light-subtle bg-light p-3"
+                            rows="2"
+                            placeholder="Tambahkan catatan opsional (misal: keluhan tambahan, requset merk obat khusus)"></textarea>
+                    </div>
+
+                    <button id="btn-submit-prescription"
+                        class="btn btn-success w-100 btn-lg rounded-pill mt-4 shadow-sm" disabled
+                        onclick="submitPrescription()">
+                        <i class="fab fa-whatsapp me-2"></i> Kirim Resep via WhatsApp
+                    </button>
+                    <p class="text-center text-muted text-xs mt-3 mb-0"><i class="fas fa-shield-alt me-1"></i> Data
+                        resep medis Anda aman dan dijaga kerahasiaannya.</p>
+                </div>
+            </div>
+
+            <!-- Health Check Price Calculator -->
+            <div class="col-lg-6" id="kalkulator-section" data-aos="fade-left">
+                <div class="premium-panel p-4 p-md-5 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-info-subtle text-info p-3 rounded-4 me-3">
+                            <i class="fas fa-microscope fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">Simulasi Tarif Kesehatan</h3>
+                            <p class="text-muted text-sm mb-0">Hitung perkiraan biaya cek kesehatan rutin Anda.</p>
+                        </div>
+                    </div>
+
+                    <p class="text-muted mb-4 text-sm">Pilih jenis pemeriksaan parameter kesehatan yang ingin Anda
+                        lakukan di Apotek kami atau via Homecare (kurir datang ke rumah):</p>
+
+                    <!-- Calculator Checklist -->
+                    <div class="flex-grow-1">
+                        <div class="form-check p-3 rounded-4 border mb-2 bg-light bg-opacity-50">
+                            <input class="form-check-input ms-0 me-3" type="checkbox" value="0" id="chk-tensi"
+                                onchange="calculateHealthCheck()" checked disabled>
+                            <label class="form-check-label fw-semibold" for="chk-tensi">
+                                Cek Tensi Darah
+                            </label>
+                            <span class="float-end text-success fw-bold">Gratis</span>
+                        </div>
+
+                        <div class="form-check p-3 rounded-4 border mb-2">
+                            <input class="form-check-input ms-0 me-3 health-chk" type="checkbox" value="15000"
+                                id="chk-gula" onchange="calculateHealthCheck()">
+                            <label class="form-check-label fw-semibold" for="chk-gula">
+                                Pemeriksaan Gula Darah Sewaktu
+                            </label>
+                            <span class="float-end text-dark font-monospace fw-bold">Rp 15.000</span>
+                        </div>
+
+                        <div class="form-check p-3 rounded-4 border mb-2">
+                            <input class="form-check-input ms-0 me-3 health-chk" type="checkbox" value="20000"
+                                id="chk-asam" onchange="calculateHealthCheck()">
+                            <label class="form-check-label fw-semibold" for="chk-asam">
+                                Pemeriksaan Asam Urat
+                            </label>
+                            <span class="float-end text-dark font-monospace fw-bold">Rp 20.000</span>
+                        </div>
+
+                        <div class="form-check p-3 rounded-4 border mb-2">
+                            <input class="form-check-input ms-0 me-3 health-chk" type="checkbox" value="25000"
+                                id="chk-kolesterol" onchange="calculateHealthCheck()">
+                            <label class="form-check-label fw-semibold" for="chk-kolesterol">
+                                Pemeriksaan Kolesterol Total
+                            </label>
+                            <span class="float-end text-dark font-monospace fw-bold">Rp 25.000</span>
+                        </div>
+
+                        <div class="form-check p-3 rounded-4 border mb-4">
+                            <input class="form-check-input ms-0 me-3" type="checkbox" value="10000" id="chk-homecare"
+                                onchange="calculateHealthCheck()">
+                            <label class="form-check-label fw-semibold text-secondary" for="chk-homecare">
+                                <i class="fas fa-home me-1"></i> Layanan Kunjungan Rumah (Homecare)
+                            </label>
+                            <span class="float-end text-info font-monospace fw-bold">+ Rp 10.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Total Display -->
+                    <div
+                        class="d-flex justify-content-between align-items-center p-3 rounded-4 bg-success-subtle border border-success-subtle mb-3">
+                        <span class="fw-bold text-success-emphasis text-sm">Estimasi Total Biaya:</span>
+                        <span class="fs-4 fw-extrabold text-success font-monospace" id="calc-total">Rp 0</span>
+                    </div>
+
+                    <a id="btn-book-checkup"
+                        href="https://wa.me/6287778363079?text=Halo%20Apotek%20Sehat,%20saya%20ingin%20booking%20pemeriksaan%20Tensi%20Darah."
+                        target="_blank" class="btn btn-outline-success w-100 btn-lg rounded-pill">
+                        <i class="fas fa-calendar-check me-2"></i> Jadwalkan Pemeriksaan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BMI CALCULATOR SECTION ===== -->
+<section class="py-5 bg-light" id="bmi-section">
+    <div class="container py-3">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="zoom-in">
+                <div class="premium-panel p-4 p-md-5 bg-white shadow rounded-4">
+                    <div class="text-center mb-4">
+                        <div class="d-inline-block bg-success bg-opacity-10 text-success p-3 rounded-circle mb-3">
+                            <i class="fas fa-weight fa-2x"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark">Kalkulator BMI & Saran Kesehatan</h3>
+                        <p class="text-muted">Ketahui Indeks Massa Tubuh Anda secara instan dan dapatkan rekomendasi
+                            produk kesehatan terbaik.</p>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="bmi-weight" class="form-label fw-semibold">Berat Badan (kg)</label>
+                            <div class="input-group">
+                                <input type="number" id="bmi-weight"
+                                    class="form-control rounded-start-4 bg-light border-light-subtle"
+                                    placeholder="Contoh: 65" min="10" max="300">
+                                <span class="input-group-text bg-success text-white border-0 rounded-end-4">kg</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bmi-height" class="form-label fw-semibold">Tinggi Badan (cm)</label>
+                            <div class="input-group">
+                                <input type="number" id="bmi-height"
+                                    class="form-control rounded-start-4 bg-light border-light-subtle"
+                                    placeholder="Contoh: 170" min="50" max="250">
+                                <span class="input-group-text bg-success text-white border-0 rounded-end-4">cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button onclick="calculateBMI()"
+                            class="btn btn-success px-5 py-3 rounded-pill fw-bold shadow-sm">
+                            <i class="fas fa-calculator me-2"></i> Hitung Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Result Area -->
+                    <div id="bmi-result-card" class="mt-4 p-4 rounded-4 border d-none text-center bg-light">
+                        <h4 class="fw-bold">BMI Anda: <span id="bmi-val" class="text-success">0</span></h4>
+                        <h5 class="fw-semibold">Kategori: <span id="bmi-status" class="text-success">-</span></h5>
+                        <p id="bmi-desc" class="text-muted mt-2 mb-3">-</p>
+
+                        <div id="bmi-recommendation"
+                            class="p-3 rounded-3 bg-white border border-success-subtle d-inline-block text-start w-100"
+                            style="max-width: 500px;">
+                            <h6 class="fw-bold text-success mb-2"><i class="fas fa-hand-holding-medical me-2"></i>
+                                Rekomendasi Suplemen:</h6>
+                            <p id="bmi-rec-text" class="text-sm text-muted mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Vanila JS filtering for services cards
+    function filterServices(category, btnElement) {
+        // Toggle active button stylings
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        // Select wrappers
+        const wrappers = document.querySelectorAll('.service-item-wrapper');
+
+        wrappers.forEach(box => {
+            const name = box.getAttribute('data-name');
+            box.style.display = 'block'; // reset
+
+            if (category === 'populer') {
+                // Filter popular services
+                // Tebus Resep, Konsultasi, Delivery
+                if (name.includes('resep') || name.includes('konsultasi') || name.includes('delivery') || name.includes('antar')) {
+                    box.style.display = 'block';
+                } else {
+                    box.style.display = 'none';
+                }
+            } else if (category === 'checkup') {
+                // Filter checkup & alkes
+                // Cek tensi, alkes, suplemen
+                if (name.includes('cek') || name.includes('alkes') || name.includes('penyediaan') || name.includes('tensi') || name.includes('gula')) {
+                    box.style.display = 'block';
+                } else {
+                    box.style.display = 'none';
+                }
+            } else {
+                // Show all
+                box.style.display = 'block';
+            }
+        });
+    }
+
+    // Prescription File Upload Handlers (Simulation)
+    function fileSelected(input) {
+        const fileInfo = document.getElementById('file-info');
+        const fileNameLabel = document.getElementById('file-name-label');
+        const submitBtn = document.getElementById('btn-submit-prescription');
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileNameLabel.innerHTML = `<i class="fas fa-file-medical me-2"></i> ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            fileInfo.classList.remove('d-none');
+            submitBtn.removeAttribute('disabled');
+        } else {
+            fileInfo.classList.add('d-none');
+            submitBtn.setAttribute('disabled', 'true');
+        }
+    }
+
+    function submitPrescription() {
+        const fileInput = document.getElementById('prescription-file');
+        const note = document.getElementById('prescription-note').value;
+        if (!fileInput.files || fileInput.files.length === 0) return;
+
+        const fileName = fileInput.files[0].name;
+        let msg = `Halo Apoteker Apotek Sehat, saya ingin menebus resep.\n\nFile Resep: [${fileName}]\n`;
+        if (note.trim() !== '') {
+            msg += `Catatan Tambahan: ${note}\n`;
+        }
+        msg += `\nMohon dicek ketersediaan obat dan estimasi biayanya. Terima kasih!`;
+
+        const waUrl = `https://wa.me/6287778363079?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+    }
+
+    // Interactive Health Check Price Calculator
+    function calculateHealthCheck() {
+        let total = 0;
+        const checks = document.querySelectorAll('.health-chk');
+        let chosenList = ["Tensi Darah (Gratis)"];
+
+        checks.forEach(chk => {
+            if (chk.checked) {
+                total += parseInt(chk.value);
+                // Extract label text
+                const label = document.querySelector(`label[for="${chk.id}"]`).innerText.trim();
+                chosenList.push(label);
+            }
+        });
+
+        // Check if homecare is active
+        const homecare = document.getElementById('chk-homecare');
+        if (homecare.checked) {
+            total += parseInt(homecare.value);
+            chosenList.push("Kunjungan Rumah (Homecare)");
+        }
+
+        // Format to Indonesian Rupiah
+        const formattedTotal = 'Rp ' + total.toLocaleString('id-ID');
+        document.getElementById('calc-total').innerText = formattedTotal;
+
+        // Build Booking WhatsApp Link dynamically
+        const waBase = "https://wa.me/6287778363079";
+        const message = `Halo Apotek Sehat, saya ingin menjadwalkan pemeriksaan kesehatan berikut:\n` +
+            chosenList.map((item, idx) => `${idx + 1}. ${item}`).join('\n') +
+            `\n\nEstimasi Total: ${formattedTotal}.\nPerkiraan jadwal: [Tuliskan hari & tanggal alternatif]`;
+
+        const bookBtn = document.getElementById('btn-book-checkup');
+        bookBtn.href = `${waBase}?text=${encodeURIComponent(message)}`;
+    }
+
+    // BMI Calculator Logic
+    function calculateBMI() {
+        const weight = parseFloat(document.getElementById('bmi-weight').value);
+        const height = parseFloat(document.getElementById('bmi-height').value) / 100; // to meters
+
+        if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+            alert('Silakan masukkan berat badan dan tinggi badan yang valid.');
+            return;
+        }
+
+        const bmi = (weight / (height * height)).toFixed(1);
+        let status = '';
+        let color = '';
+        let desc = '';
+        let rec = '';
+
+        if (bmi < 18.5) {
+            status = 'Kurus (Underweight)';
+            color = '#FF9800'; // Orange
+            desc = 'Berat badan Anda di bawah batas normal. Disarankan meningkatkan porsi makan seimbang dan asupan gizi nutrisi tambahan.';
+            rec = 'Minyak Ikan Curcuma Syrup, Susu Penggemuk Badan, Suplemen Vitamin B Kompleks.';
+        } else if (bmi >= 18.5 && bmi < 25) {
+            status = 'Normal Varian Ideal';
+            color = '#2E7D32'; // Green
+            desc = 'Selamat! Berat badan Anda berada dalam kategori sehat/ideal. Pertahankan gaya hidup aktif Anda.';
+            rec = 'Vitamin C Ester C, Multivitamin Imboost Force untuk menjaga stamina, Omega 3.';
+        } else if (bmi >= 25 && bmi < 30) {
+            status = 'Kelebihan Berat Badan (Overweight)';
+            color = '#FF5722'; // Orange-Red
+            desc = 'Berat badan Anda berada di luar batas ideal. Disarankan untuk mulai berolahraga teratur dan membatasi asupan kalori.';
+            rec = 'Suplemen Serat Alami (Fibre), Teh Hijau Ekstrak, Vitamin C Non-Acidic.';
+        } else {
+            status = 'Obesitas (Obese)';
+            color = '#F44336'; // Red
+            desc = 'Berat badan Anda berada dalam kategori obesitas. Sebaiknya berkonsultasi mengenai rencana penurunan berat badan demi kesehatan jantung.';
+            rec = 'Vitamin Antioksidan CoQ10, Suplemen Omega 3, atau konsultasikan dengan Apoteker kami.';
+        }
+
+        const resultCard = document.getElementById('bmi-result-card');
+        const bmiVal = document.getElementById('bmi-val');
+        const bmiStatus = document.getElementById('bmi-status');
+        const bmiDesc = document.getElementById('bmi-desc');
+        const bmiRecText = document.getElementById('bmi-rec-text');
+
+        bmiVal.innerText = bmi;
+        bmiVal.style.color = color;
+        bmiStatus.innerText = status;
+        bmiStatus.style.color = color;
+        bmiDesc.innerText = desc;
+        bmiRecText.innerText = rec;
+
+        resultCard.classList.remove('d-none');
+    }
+
+    // Run initial calculation on load and bind drag and drop
+    window.addEventListener('DOMContentLoaded', () => {
+        calculateHealthCheck();
+
+        // Bind drag-and-drop to dropzone
+        const dropZone = document.getElementById('dropzone');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.style.borderColor = 'var(--primary)';
+                    dropZone.style.background = 'rgba(245, 249, 246, 0.9)';
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.style.borderColor = 'rgba(46, 125, 50, 0.25)';
+                    dropZone.style.background = 'rgba(245, 249, 246, 0.5)';
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                const fileInput = document.getElementById('prescription-file');
+
+                if (files && files.length > 0) {
+                    fileInput.files = files;
+                    fileSelected(fileInput);
+                }
+            }, false);
+        }
+    });
+</script>
+{% endblock %}

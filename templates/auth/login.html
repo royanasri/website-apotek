@@ -1,0 +1,35 @@
+{% extends 'layouts/frontend.html' %}
+{% block title %}Login System{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5" data-aos="zoom-in">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-danger alert-dismissible fade show rounded-4 mb-3" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+            <div class="card border-0 shadow-lg rounded-4 p-4">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">Login Sistem</h3>
+                    <form action="{% url 'login' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Email / Username</label>
+                            <input type="text" name="email" class="form-control form-control-lg" placeholder="Masukkan email atau username..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control form-control-lg" placeholder="Masukkan password..." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg mt-3">Masuk</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
