@@ -15,7 +15,7 @@ build/
 
 # Django
 db.sqlite3-journal
-/static/
+# /static/ (commented out so static files can be pushed to GitHub)
 *.log
 
 # Environment
